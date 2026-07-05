@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zaika Adda — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#7A1F2B;
+    --maroon-dark:#4E1119;
+    --turmeric:#E8A33D;
+    --turmeric-deep:#C97F1E;
+    --cream:#FFF8EC;
+    --paper:#FFFDF8;
+    --charcoal:#2B211C;
+    --chutney:#5C7A3F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--charcoal);
+    color:var(--charcoal);
+    display:flex;
+    justify-content:center;
+    padding:0;
+  }
+  .menu{
+    width:760px;
+    max-width:100%;
+    background:var(--paper);
+    position:relative;
+    box-shadow:0 30px 90px rgba(0,0,0,0.55);
+  }
+  img{display:block; max-width:100%;}
+
+  .hero{ position:relative; height:340px; overflow:hidden; }
+  .hero img{ width:100%; height:100%; object-fit:cover; }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(78,17,25,0.35) 0%, rgba(43,33,28,0.88) 85%);
+  }
+  .hero-content{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:flex-end;
+    padding:0 30px 26px; text-align:center; color:var(--cream);
+  }
+  .ribbon{
+    background:var(--turmeric); color:var(--maroon-dark);
+    font-weight:700; font-size:12px; letter-spacing:.04em;
+    padding:6px 16px; border-radius:20px; margin-bottom:14px;
+  }
+  .hero h1{
+    font-family:'Yatra One', cursive; font-size:56px; font-weight:400;
+    line-height:1; color:#fff; text-shadow:0 4px 20px rgba(0,0,0,0.5);
+  }
+  .hero .tagline{ font-size:14.5px; font-weight:500; color:var(--turmeric); margin-top:10px; }
+  .hero .locale{ font-size:11px; color:rgba(255,248,236,0.7); margin-top:6px; letter-spacing:.16em; text-transform:uppercase; }
+
+  .intro{
+    background:var(--maroon); color:var(--cream); text-align:center;
+    padding:16px 30px; font-size:13.5px; font-weight:500; line-height:1.6;
+  }
+  .intro b{color:var(--turmeric);}
+
+  .filters{
+    display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+    padding:24px 30px 6px; background:var(--cream);
+  }
+  .chip{
+    padding:9px 18px; border-radius:20px; border:1.5px solid var(--maroon);
+    background:transparent; color:var(--maroon); font-size:12.5px; font-weight:600;
+    cursor:pointer; transition:all .2s; font-family:'Poppins',sans-serif;
+  }
+  .chip.active, .chip:hover{ background:var(--maroon); color:var(--cream); }
+
+  .section{ padding:10px 34px 6px; background:var(--cream); }
+  .section-head{ display:flex; align-items:center; gap:14px; margin:32px 0 18px; }
+  .section-head .emoji{font-size:22px;}
+  .section-head h2{
+    font-family:'Yatra One', cursive; font-size:26px; font-weight:400;
+    color:var(--maroon); white-space:nowrap;
+  }
+  .section-head .sub{ font-size:11.5px; color:#8A7A68; font-style:italic; margin-left:2px; }
+  .section-head .fill{
+    flex:1; height:2px;
+    background:repeating-linear-gradient(90deg, var(--turmeric) 0, var(--turmeric) 6px, transparent 6px, transparent 11px);
+  }
+
+  .dish{ display:flex; gap:16px; padding:14px 0; border-bottom:1px dashed rgba(122,31,43,0.15); }
+  .dish:last-child{border-bottom:none;}
+  .dish.hidden{display:none;}
+
+  .dish-photo{ width:76px; height:76px; border-radius:10px; overflow:hidden; flex-shrink:0; box-shadow:0 6px 16px rgba(0,0,0,0.15); }
+  .dish-photo img{width:100%; height:100%; object-fit:cover;}
+
+  .dish-info{flex:1; min-width:0;}
+  .dish-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+  .dish-name-row{ display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+  .veg-mark{
+    width:13px; height:13px; border:1.5px solid var(--chutney); border-radius:2px;
+    display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .veg-mark::after{ content:""; width:6px; height:6px; border-radius:50%; background:var(--chutney); }
+  .nonveg-mark{border-color:#A6402C;}
+  .nonveg-mark::after{background:#A6402C; border-radius:50%;}
+
+  .dish-name{ font-weight:700; font-size:15.5px; color:var(--charcoal); }
+  .badge{
+    font-size:8.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+    padding:2px 7px; border-radius:20px; white-space:nowrap;
+  }
+  .badge-fav{background:var(--turmeric); color:var(--maroon-dark);}
+  .badge-best{background:var(--maroon); color:var(--cream);}
+
+  .price{ font-family:'Yatra One', cursive; font-size:19px; color:var(--maroon); white-space:nowrap; }
+  .dish-slang{ font-size:12px; font-style:italic; color:var(--turmeric-deep); margin:3px 0 4px; font-weight:600; }
+  .dish-desc{ font-size:12.5px; color:#6E5F4F; line-height:1.5; }
+  .chilis{ display:inline-flex; gap:1px; margin-left:6px; vertical-align:middle; }
+  .chilis span{ font-size:10px; opacity:.35; }
+  .chilis span.on{opacity:1;}
+
+  .mid-banner{ margin:36px 0 6px; position:relative; height:130px; border-radius:10px; overflow:hidden; }
+  .mid-banner img{width:100%; height:100%; object-fit:cover;}
+  .mid-banner::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(90deg, rgba(78,17,25,0.75), rgba(78,17,25,0.15));
+  }
+  .mid-banner .txt{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:center; padding:0 26px; color:#fff;
+  }
+  .mid-banner .txt p:first-child{ font-family:'Yatra One', cursive; font-size:22px; }
+  .mid-banner .txt p:last-child{ font-size:12px; color:var(--turmeric); font-weight:600; margin-top:4px; }
+
+  .footer{ background:var(--maroon-dark); color:var(--cream); text-align:center; padding:44px 34px 36px; }
+  .footer .sign{ font-family:'Yatra One', cursive; font-size:24px; color:var(--turmeric); margin-bottom:10px; }
+  .footer p{ font-size:12.5px; line-height:1.8; color:rgba(255,248,236,0.75); }
+  .footer .meta{ margin-top:18px; font-size:11px; color:rgba(255,248,236,0.45); letter-spacing:.03em; }
+
+  @media (max-width:480px){
+    .hero h1{font-size:40px;}
+    .section{padding:10px 20px 6px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="menu">
+
+  <div class="hero">
+    <img src="https://images.pexels.com/photos/28125427/pexels-photo-28125427.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Spread of Indian curries and naan bread" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();">
+    <div class="hero-content">
+      <div class="ribbon">Ghar Jaisa Khaana, Dhaba Jaisa Swaad</div>
+      <h1>Zaika Adda</h1>
+      <p class="tagline">Jahan Har Roti Pe Pyaar Hai ❤️</p>
+      <p class="locale">Est. 2014 · Full Desi, Full Dil Se</p>
+    </div>
+  </div>
+
+  <div class="intro">
+    Bhai, menu ekdum <b>first class</b> hai — pehle dekh lo, phir dil se order karo. Zyada socho'ge toh bhookh badh jayegi! 😋
+  </div>
+
+  <div class="filters" id="filters">
+    <div class="chip active" data-f="all">Sab Kuch</div>
+    <div class="chip" data-f="veg">🟢 Veg</div>
+    <div class="chip" data-f="nonveg">🔴 Non-Veg</div>
+    <div class="chip" data-f="best">⭐ Bestsellers</div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="emoji">🥘</span><h2>Shuruaat</h2><span class="sub">— warm-up round</span><div class="fill"></div></div>
+
+    <div class="dish" data-veg="veg" data-best="1">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/14477873/pexels-photo-14477873.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Crispy samosas" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Samosa Chaat</span>
+            <span class="badge badge-best">Bestseller</span>
+          </div>
+          <span class="price">₹120</span>
+        </div>
+        <p class="dish-slang">"Ekdum chatpata, chaska laga dega!"</p>
+        <p class="dish-desc">Crispy samosas crushed &amp; loaded with chole, dahi, meethi-teekhi chutney, sev <span class="chilis"><span class="on">🌶</span><span class="on">🌶</span><span>🌶</span></span></p>
+      </div>
+    </div>
+
+    <div class="dish" data-veg="veg" data-best="0">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/5127316/pexels-photo-5127316.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Paneer tikka" onerror="this.onerror=null;this.src='';this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)';"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Paneer Tikka</span>
+            <span class="badge badge-fav">Chef ka favourite</span>
+          </div>
+          <span class="price">₹240</span>
+        </div>
+        <p class="dish-slang">"Full Punjabi tadka, dil garden-garden ho jayega"</p>
+        <p class="dish-desc">Char-grilled cottage cheese marinated in yogurt &amp; spices, tandoor ka dhuanadaar swaad <span class="chilis"><span class="on">🌶</span><span>🌶</span><span>🌶</span></span></p>
+      </div>
+    </div>
+
+    <div class="dish" data-veg="nonveg" data-best="0">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/106343/pexels-photo-106343.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Grilled chicken 65" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="nonveg-mark veg-mark"></span>
+            <span class="dish-name">Chicken 65</span>
+          </div>
+          <span class="price">₹280</span>
+        </div>
+        <p class="dish-slang">"Thoda tikha, poora mast!"</p>
+        <p class="dish-desc">South Indian style deep-fried chicken tossed in curry leaves &amp; red chili tempering <span class="chilis"><span class="on">🌶</span><span class="on">🌶</span><span class="on">🌶</span></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="emoji">🍛</span><h2>Sabse Special</h2><span class="sub">— the main event</span><div class="fill"></div></div>
+
+    <div class="dish" data-veg="nonveg" data-best="1">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/35158690/pexels-photo-35158690.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Butter chicken curry" onerror="this.onerror=null;this.src='';this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)';"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="nonveg-mark veg-mark"></span>
+            <span class="dish-name">Butter Chicken</span>
+            <span class="badge badge-best">Bestseller</span>
+          </div>
+          <span class="price">₹340</span>
+        </div>
+        <p class="dish-slang">"Ungli chaatte reh jaoge, promise hai!"</p>
+        <p class="dish-desc">Tandoori chicken simmered in a rich buttery tomato-makhani gravy <span class="chilis"><span class="on">🌶</span><span>🌶</span><span>🌶</span></span></p>
+      </div>
+    </div>
+
+    <div class="dish" data-veg="veg" data-best="0">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/8024112/pexels-photo-8024112.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Dal makhani" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Dal Makhani</span>
+          </div>
+          <span class="price">₹220</span>
+        </div>
+        <p class="dish-slang">"Ghar wapas aane jaisa swaad, ekdum comfort"</p>
+        <p class="dish-desc">Black lentils slow-cooked overnight with butter, cream &amp; a hint of smoke <span class="chilis"><span>🌶</span><span>🌶</span><span>🌶</span></span></p>
+      </div>
+    </div>
+
+    <div class="dish" data-veg="veg" data-best="1">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/33643313/pexels-photo-33643313.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Paneer butter masala" onerror="this.onerror=null;this.src='';this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)';"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Paneer Butter Masala</span>
+            <span class="badge badge-fav">Chef ka favourite</span>
+          </div>
+          <span class="price">₹280</span>
+        </div>
+        <p class="dish-slang">"Bachpan wale Sunday lunch ki yaad dila dega"</p>
+        <p class="dish-desc">Soft paneer cubes in a velvety cashew-tomato gravy, halka meetha-teekha <span class="chilis"><span class="on">🌶</span><span>🌶</span><span>🌶</span></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mid-banner">
+    <img src="https://images.pexels.com/photos/4224304/pexels-photo-4224304.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Chicken biryani" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();">
+    <div class="txt">
+      <p>Chawal Ka Kamaal</p>
+      <p>Dum pe dum, swaad hi swaad 🍚</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="dish" data-veg="nonveg" data-best="1">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/4224304/pexels-photo-4224304.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Hyderabadi chicken biryani" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="nonveg-mark veg-mark"></span>
+            <span class="dish-name">Hyderabadi Chicken Biryani</span>
+            <span class="badge badge-best">Bestseller</span>
+          </div>
+          <span class="price">₹320</span>
+        </div>
+        <p class="dish-slang">"Ek plate kaafi nahi hai, warning de di hai!"</p>
+        <p class="dish-desc">Long-grain basmati dum-cooked with marinated chicken, saffron &amp; fried onions <span class="chilis"><span class="on">🌶</span><span class="on">🌶</span><span>🌶</span></span></p>
+      </div>
+    </div>
+
+    <div class="dish" data-veg="veg" data-best="0">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/27929056/pexels-photo-27929056.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Vegetable pulao" onerror="this.onerror=null;this.src='';this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)';"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Veg Pulao</span>
+          </div>
+          <span class="price">₹190</span>
+        </div>
+        <p class="dish-slang">"Halka-phulka, par swaad mein full"</p>
+        <p class="dish-desc">Fragrant basmati rice tossed with seasonal vegetables &amp; whole spices <span class="chilis"><span>🌶</span><span>🌶</span><span>🌶</span></span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="emoji">🫓</span><h2>Tandoor Se Seedha</h2><span class="sub">— fresh off the fire</span><div class="fill"></div></div>
+
+    <div class="dish" data-veg="veg" data-best="0">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/28674556/pexels-photo-28674556.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Butter naan" onerror="this.onerror=null;this.src='';this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)';"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Butter Naan / Garlic Naan</span>
+          </div>
+          <span class="price">₹60</span>
+        </div>
+        <p class="dish-slang">"Roti nahi, yeh toh emotion hai"</p>
+        <p class="dish-desc">Soft leavened bread fresh off the tandoor, brushed with butter or garlic</p>
+      </div>
+    </div>
+
+    <div class="dish" data-veg="veg" data-best="0">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/8024112/pexels-photo-8024112.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Laccha paratha" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Laccha Paratha</span>
+          </div>
+          <span class="price">₹70</span>
+        </div>
+        <p class="dish-slang">"Layers hi layers, jaise Bollywood ki kahani"</p>
+        <p class="dish-desc">Multi-layered, flaky whole wheat flatbread, crisp on the edges</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head"><span class="emoji">🍮</span><h2>Meetha Karo Mooh</h2><span class="sub">— dessert time</span><div class="fill"></div></div>
+
+    <div class="dish" data-veg="veg" data-best="1">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/18488298/pexels-photo-18488298.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Gulab jamun" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Gulab Jamun</span>
+            <span class="badge badge-fav">Chef ka favourite</span>
+          </div>
+          <span class="price">₹100</span>
+        </div>
+        <p class="dish-slang">"Mooh mein ghulne wala pyaar 💛"</p>
+        <p class="dish-desc">Warm milk-solid dumplings soaked in rose-cardamom sugar syrup</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-bottom:30px;">
+    <div class="section-head"><span class="emoji">🥤</span><h2>Thanda Ya Garam</h2><span class="sub">— your call</span><div class="fill"></div></div>
+
+    <div class="dish" data-veg="veg" data-best="1">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/14930476/pexels-photo-14930476.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Mango lassi" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Mango Lassi</span>
+            <span class="badge badge-best">Bestseller</span>
+          </div>
+          <span class="price">₹110</span>
+        </div>
+        <p class="dish-slang">"Garmi bhagao, mast ho jao"</p>
+        <p class="dish-desc">Thick yogurt shake blended with Alphonso mango pulp &amp; a touch of cardamom</p>
+      </div>
+    </div>
+
+    <div class="dish" data-veg="veg" data-best="0">
+      <div class="dish-photo"><img src="https://images.pexels.com/photos/8024112/pexels-photo-8024112.jpeg?auto=compress&cs=tinysrgb&w=200" alt="Masala chai" onerror="this.parentElement.style.background='linear-gradient(135deg,#E8A33D,#7A1F2B)'; this.remove();"></div>
+      <div class="dish-info">
+        <div class="dish-top">
+          <div class="dish-name-row">
+            <span class="veg-mark"></span>
+            <span class="dish-name">Masala Chai</span>
+          </div>
+          <span class="price">₹50</span>
+        </div>
+        <p class="dish-slang">"Bina chai ke, baat hi nahi banti"</p>
+        <p class="dish-desc">Strong-brewed tea simmered with ginger, cardamom &amp; whole spices</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p class="sign">Khaana Khaake Jaana!</p>
+    <p>Sab kuch fresh, sab kuch dil se banaya gaya hai. Allergies ho toh staff ko zaroor batayein.<br>Parties of 6+ pe 20% seva shulk lagega — bataana bhool na jaana!</p>
+    <p class="meta">Zaika Adda · Sector 21, Faridabad, Haryana · #ZaikaAdda</p>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.f;
+      document.querySelectorAll('.dish').forEach(dish=>{
+        let show = true;
+        if(f==='veg') show = dish.dataset.veg==='veg';
+        else if(f==='nonveg') show = dish.dataset.veg==='nonveg';
+        else if(f==='best') show = dish.dataset.best==='1';
+        dish.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

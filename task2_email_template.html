@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Roast & Co — Email Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --espresso:#3B2417;
+    --espresso-dark:#241309;
+    --cream:#F5EDE0;
+    --paper:#FBF7F0;
+    --burnt:#C1652F;
+    --sage:#7C8B6F;
+    --line:#E4D8C4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#DCD3C4;
+    font-family:'Inter',sans-serif;
+    padding:48px 16px;
+    display:flex;
+    justify-content:center;
+  }
+  .email{
+    width:600px;
+    max-width:100%;
+    background:var(--paper);
+    box-shadow:0 20px 60px rgba(59,36,23,0.18);
+  }
+
+  /* Preheader bar */
+  .topbar{
+    background:var(--espresso-dark);
+    color:var(--cream);
+    text-align:center;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:9px;
+  }
+
+  /* Header */
+  .header{
+    background:var(--espresso);
+    padding:38px 40px 34px;
+    text-align:center;
+    position:relative;
+  }
+  .mark{
+    width:44px; height:44px;
+    margin:0 auto 14px;
+    border-radius:50%;
+    border:2px solid var(--burnt);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .mark svg{width:20px; height:20px;}
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:26px;
+    font-weight:700;
+    color:var(--cream);
+    letter-spacing:.01em;
+    margin:0;
+  }
+  .logo span{color:var(--burnt);}
+  .tagline{
+    color:rgba(245,237,224,0.6);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    margin:8px 0 0;
+  }
+
+  /* Hero */
+  .hero{
+    padding:42px 40px 8px;
+    text-align:center;
+  }
+  .eyebrow{
+    color:var(--burnt);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    margin:0 0 12px;
+  }
+  .headline{
+    font-family:'Fraunces',serif;
+    font-size:32px;
+    line-height:1.15;
+    color:var(--espresso);
+    margin:0 0 16px;
+    font-weight:700;
+  }
+  .lede{
+    font-size:15px;
+    line-height:1.65;
+    color:#5B4A3D;
+    max-width:440px;
+    margin:0 auto 28px;
+  }
+  .hero-photo{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    border-radius:4px;
+    margin-bottom:28px;
+    display:block;
+  }
+  .cta{
+    display:inline-block;
+    background:var(--burnt);
+    color:#fff !important;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14px;
+    padding:15px 34px;
+    border-radius:2px;
+    letter-spacing:.02em;
+  }
+  .cta-note{
+    font-size:12px;
+    color:#9A8A7A;
+    margin:12px 0 0;
+  }
+
+  /* Divider */
+  .divider{
+    padding:36px 40px 0;
+  }
+  .divider hr{
+    border:none;
+    border-top:1px solid var(--line);
+    margin:0;
+  }
+
+  /* Product grid */
+  .grid-title{
+    text-align:center;
+    font-family:'Fraunces',serif;
+    font-size:20px;
+    color:var(--espresso);
+    padding:34px 40px 22px;
+    margin:0;
+  }
+  .products{
+    display:table;
+    width:100%;
+    padding:0 30px 30px;
+    box-sizing:border-box;
+  }
+  .products-row{
+    display:flex;
+    gap:14px;
+    padding:0 10px 30px;
+  }
+  .product{
+    flex:1;
+    background:var(--cream);
+    padding:20px 16px 22px;
+    text-align:center;
+    border:1px solid var(--line);
+  }
+  .product-swatch{
+    width:100%;
+    height:100px;
+    border-radius:4px;
+    margin-bottom:14px;
+    object-fit:cover;
+    display:block;
+  }
+  .product-name{
+    font-weight:700;
+    font-size:14px;
+    color:var(--espresso);
+    margin:0 0 4px;
+  }
+  .product-desc{
+    font-size:12px;
+    color:#8A7A6A;
+    margin:0 0 12px;
+    line-height:1.4;
+  }
+  .product-price{
+    font-weight:700;
+    font-size:14px;
+    color:var(--burnt);
+  }
+
+  /* Quote / social proof */
+  .quote-block{
+    background:var(--sage);
+    padding:38px 44px;
+    text-align:center;
+  }
+  .quote{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:19px;
+    line-height:1.5;
+    color:#fff;
+    margin:0 0 14px;
+  }
+  .quote-attr{
+    font-size:12px;
+    color:rgba(255,255,255,0.75);
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+
+  /* Footer */
+  .footer{
+    background:var(--espresso-dark);
+    padding:32px 40px;
+    text-align:center;
+  }
+  .footer-links{
+    margin:0 0 16px;
+  }
+  .footer-links a{
+    color:var(--cream);
+    font-size:12px;
+    text-decoration:none;
+    margin:0 10px;
+    letter-spacing:.02em;
+  }
+  .social{
+    margin:0 0 18px;
+  }
+  .social a{
+    display:inline-flex;
+    width:30px; height:30px;
+    border-radius:50%;
+    border:1px solid rgba(245,237,224,0.3);
+    align-items:center;
+    justify-content:center;
+    margin:0 5px;
+    color:var(--cream);
+    text-decoration:none;
+    font-size:12px;
+  }
+  .footer-fine{
+    font-size:11px;
+    color:rgba(245,237,224,0.4);
+    line-height:1.7;
+    margin:0;
+  }
+  .footer-fine a{color:rgba(245,237,224,0.6);}
+
+  @media (max-width:480px){
+    .products-row{flex-direction:column;}
+    .headline{font-size:26px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="email">
+
+  <div class="topbar">This week only — free shipping on your first bag</div>
+
+  <div class="header">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C1652F" stroke-width="1.6"><path d="M4 9h13a3 3 0 0 1 0 6h-1M4 9v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9M4 9V6"/><path d="M8 4c-.5 1 .5 1.5 0 2.5M12 4c-.5 1 .5 1.5 0 2.5"/></svg>
+    </div>
+    <p class="logo">Roast<span>&</span>Co</p>
+    <p class="tagline">Small-batch, direct-trade coffee</p>
+  </div>
+
+  <div class="hero">
+    <p class="eyebrow">New arrival</p>
+    <h1 class="headline">A harvest you can<br>taste the origin of</h1>
+    <p class="lede">This month's subscription bag comes from a single hillside farm in Yirgacheffe — bright, floral, and roasted three days before it ships to you.</p>
+    <img class="hero-photo" src="https://images.pexels.com/photos/669162/pexels-photo-669162.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Close-up of freshly roasted coffee beans">
+    <a href="#" class="cta">Get this month's bag</a>
+    <p class="cta-note">Subscriptions ship every 2 or 4 weeks — cancel anytime</p>
+  </div>
+
+  <div class="divider"><hr></div>
+
+  <h2 class="grid-title">Also in the shop</h2>
+  <div class="products-row">
+    <div class="product">
+      <img class="product-swatch" src="https://images.pexels.com/photos/669168/pexels-photo-669168.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Midnight Blend dark roast coffee beans">
+      <p class="product-name">Midnight Blend</p>
+      <p class="product-desc">Dark roast, cocoa &amp; smoke</p>
+      <p class="product-price">$18</p>
+    </div>
+    <div class="product">
+      <img class="product-swatch" src="https://images.pexels.com/photos/942729/pexels-photo-942729.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sunrise Light coffee beans">
+      <p class="product-name">Sunrise Light</p>
+      <p class="product-desc">Citrus &amp; honeyed finish</p>
+      <p class="product-price">$19</p>
+    </div>
+    <div class="product">
+      <img class="product-swatch" src="https://images.pexels.com/photos/37073348/pexels-photo-37073348.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Decaf Reserve coffee beans">
+      <p class="product-name">Decaf Reserve</p>
+      <p class="product-desc">Swiss water process</p>
+      <p class="product-price">$20</p>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <p class="quote">"The first subscription that's actually made me slow down and taste the difference between harvests."</p>
+    <p class="quote-attr">— Dara M., subscriber since 2023</p>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#">Shop</a>
+      <a href="#">My Subscription</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="social">
+      <a href="#">IG</a>
+      <a href="#">X</a>
+      <a href="#">FB</a>
+    </div>
+    <p class="footer-fine">
+      Roast & Co · 118 Kiln Street, Portland, OR<br>
+      You're receiving this because you subscribed at roastandco.com<br>
+      <a href="#">Unsubscribe</a> · <a href="#">Manage preferences</a>
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
